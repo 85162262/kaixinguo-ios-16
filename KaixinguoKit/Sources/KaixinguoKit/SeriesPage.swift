@@ -1,23 +1,23 @@
 import Foundation
-import Observation
+import Combine
 import Openhongguo
 
 /// SeriesPage is a series and its episodes, as its page shows them.
-@MainActor @Observable
-public final class SeriesPage: Identifiable {
+@MainActor
+public final class SeriesPage: ObservableObject, Identifiable {
     public static let episodesPerPart = 100
 
     public let id: String
-    public internal(set) var series: Series?
-    public internal(set) var episodes: [Episode] = []
-    public internal(set) var loading = false
-    public internal(set) var error: Error?
+    @Published public internal(set) var series: Series?
+    @Published public internal(set) var episodes: [Episode] = []
+    @Published public internal(set) var loading = false
+    @Published public internal(set) var error: Error?
     /// Which hundred of episodes shows.
-    public var part = 0
+    @Published public var part = 0
     /// The seasons of the series, the same list on each season's page;
     /// empty when there is one season, nil until known.
-    public internal(set) var seasons: [Season]?
-    @ObservationIgnored var seasonsLoading = false
+    @Published public internal(set) var seasons: [Season]?
+    var seasonsLoading = false
 
     init(id: String) {
         self.id = id
@@ -78,6 +78,7 @@ extension AppModel {
         }
         let sp = SeriesPage(id: id)
         series[id] = sp
+        forward(sp)
         return sp
     }
 

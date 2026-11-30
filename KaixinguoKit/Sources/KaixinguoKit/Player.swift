@@ -1,6 +1,6 @@
 import AVFoundation
 import Foundation
-import Observation
+import Combine
 import Openhongguo
 #if os(iOS) || os(tvOS)
 import AVKit // AVPlayerItem.externalMetadata
@@ -9,8 +9,8 @@ import MediaPlayer
 
 /// Player is the episode the player shows, and the AVPlayer that plays it.
 /// It belongs to the main actor.
-@MainActor @Observable
-public final class Player {
+@MainActor
+public final class Player: ObservableObject {
     public enum State: Equatable {
         case idle
         case resolving // finding the episode's file
@@ -19,69 +19,69 @@ public final class Player {
         case failed(String)
     }
 
-    @ObservationIgnored unowned let app: AppModel
-    @ObservationIgnored public let av = AVPlayer()
+    unowned let app: AppModel
+    public let av = AVPlayer()
 
-    public private(set) var seriesID: String?
-    public private(set) var number = 0
-    public private(set) var state: State = .idle
+    @Published public private(set) var seriesID: String?
+    @Published public private(set) var number = 0
+    @Published public private(set) var state: State = .idle
     /// Whether the player's screen shows.
-    public var isPresented = false
+    @Published public var isPresented = false
     /// Whether picture in picture shows the video, so leaving the screen
     /// keeps it playing.
-    public var inPictureInPicture = false
+    @Published public var inPictureInPicture = false
     /// Whether the video is paused, rather than playing or waiting to.
-    public private(set) var paused = false
+    @Published public private(set) var paused = false
     /// The speed the viewer chose, from the speed menu or by locking double
     /// speed on; the episodes after play at it too.
-    public private(set) var speed: Float = 1
+    @Published public private(set) var speed: Float = 1
     /// What a press and hold on the video has done to its speed.
-    public private(set) var doubleSpeed: DoubleSpeed = .off
+    @Published public private(set) var doubleSpeed: DoubleSpeed = .off
     /// The speed before double speed, which it goes back to.
-    public private(set) var baseRate: Float = 1
+    @Published public private(set) var baseRate: Float = 1
     /// The definitions the episode comes in, as lines, best first: 1080,
     /// 720, …; and the one playing.
-    public private(set) var qualities: [Int] = []
-    public private(set) var quality = 0
+    @Published public private(set) var qualities: [Int] = []
+    @Published public private(set) var quality = 0
     /// The definition the viewer picked, which later episodes keep to as
     /// near as they can; nil for the best there is.
-    public private(set) var preferredQuality: Int?
+    @Published public private(set) var preferredQuality: Int?
     /// When playback stops by itself.
-    public private(set) var sleep: Sleep = .off
+    @Published public private(set) var sleep: Sleep = .off
     /// When a sleep in minutes pauses the video.
-    public private(set) var sleepAt: Date?
+    @Published public private(set) var sleepAt: Date?
     /// Whether the episode's picture is wider than it is tall: from its
     /// stream at first, then from the video itself.
-    public private(set) var wide = false
+    @Published public private(set) var wide = false
     /// Whether the sound goes out over AirPlay, and to what: the episode is
     /// then served over the network, for the device to fetch itself.
-    public private(set) var casting = false
-    public private(set) var castName = ""
+    @Published public private(set) var casting = false
+    @Published public private(set) var castName = ""
     /// Whether the video plays on the AirPlay device, rather than here.
-    public private(set) var external = false
+    @Published public private(set) var external = false
     /// How far the sound is turned up past the system's loudest, from 1
     /// to `boostLimit`.
-    public private(set) var boost: Float = 1
+    @Published public private(set) var boost: Float = 1
     public static let boostLimit = AudioBoost.most
 
-    @ObservationIgnored var start: Double = 0 // where to start, in seconds
-    @ObservationIgnored var startPaused = false // waits there for the viewer
-    @ObservationIgnored var gen = 0 // tells this start from later ones
-    @ObservationIgnored var pending = false // waits for the series to load
-    @ObservationIgnored var episodeID = "" // the episode the item plays
-    @ObservationIgnored var seekOnReady: Double = 0
-    @ObservationIgnored var futures: [String: Future] = [:]
-    @ObservationIgnored var loaders: [StreamLoader] = []
-    @ObservationIgnored var loader: StreamLoader? // the one the item plays
+    var start: Double = 0 // where to start, in seconds
+    var startPaused = false // waits there for the viewer
+    var gen = 0 // tells this start from later ones
+    var pending = false // waits for the series to load
+    var episodeID = "" // the episode the item plays
+    var seekOnReady: Double = 0
+    var futures: [String: Future] = [:]
+    var loaders: [StreamLoader] = []
+    var loader: StreamLoader? // the one the item plays
     /// The next episode's file, its start read ahead.
-    @ObservationIgnored var preloaded: (episodeID: String, url: String, loader: StreamLoader)?
-    @ObservationIgnored var played = 0 // ticks of 3 seconds the episode has played
-    @ObservationIgnored let booster = AudioBoost()
-    @ObservationIgnored var itemStatus: NSKeyValueObservation?
-    @ObservationIgnored var itemSize: NSKeyValueObservation?
-    @ObservationIgnored var observers: [Any] = []
-    @ObservationIgnored var sleepTask: Task<Void, Never>?
-    @ObservationIgnored var reel: DanmakuReel? // the danmaku of the episode last shown
+    var preloaded: (episodeID: String, url: String, loader: StreamLoader)?
+    var played = 0 // ticks of 3 seconds the episode has played
+    let booster = AudioBoost()
+    var itemStatus: NSKeyValueObservation?
+    var itemSize: NSKeyValueObservation?
+    var observers: [Any] = []
+    var sleepTask: Task<Void, Never>?
+    var reel: DanmakuReel? // the danmaku of the episode last shown
 
     /// Future is an episode's playback model being resolved, shared by the
     /// start of the episode and the prefetch before it.

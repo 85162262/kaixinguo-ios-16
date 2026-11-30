@@ -1,37 +1,37 @@
 import KaixinguoKit
 import SwiftUI
 
-/// RootView is the app's tabs: a tab bar on iPhone, a sidebar on iPad.
+/// RootView is the app's tabs. iOS 16 上没有 iOS 18 的 Tab 语法，也没有
+/// iPad 的自适应侧栏，统一用 TabView + tabItem（iPad 上退化成顶部标签栏）。
 struct RootView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
     @State private var launching = true // until the first frame is up
 
     var body: some View {
-        @Bindable var router = router
-        @Bindable var player = model.player
+        let player = model.player
         TabView(selection: $router.tab) {
-            Tab("推荐", systemImage: "house", value: Router.Tab.discover) {
-                stack(.discover) { DiscoverView() }
-            }
-            Tab("排行榜", systemImage: "chart.bar", value: Router.Tab.rank) {
-                stack(.rank) { RankView() }
-            }
-            Tab("新剧", systemImage: "calendar", value: Router.Tab.new) {
-                stack(.new) { NewReleasesView() }
-            }
-            Tab("我的", systemImage: "star", value: Router.Tab.mine) {
-                stack(.mine) { MineView() }
-            }
-            Tab(value: Router.Tab.search, role: .search) {
-                stack(.search) { SearchView() }
-            }
+            stack(.discover) { DiscoverView() }
+                .tabItem { Label("推荐", systemImage: "house") }
+                .tag(Router.Tab.discover)
+            stack(.rank) { RankView() }
+                .tabItem { Label("排行榜", systemImage: "chart.bar") }
+                .tag(Router.Tab.rank)
+            stack(.new) { NewReleasesView() }
+                .tabItem { Label("新剧", systemImage: "calendar") }
+                .tag(Router.Tab.new)
+            stack(.mine) { MineView() }
+                .tabItem { Label("我的", systemImage: "star") }
+                .tag(Router.Tab.mine)
+            stack(.search) { SearchView() }
+                .tabItem { Label("搜索", systemImage: "magnifyingglass") }
+                .tag(Router.Tab.search)
         }
-        .tabViewStyle(.sidebarAdaptable)
         .fullScreenCover(isPresented: Binding(get: { player.isPresented }, set: { if !$0 { player.leave() } })) {
             PlayerScreen()
-                .environment(model)
-                .environment(router)
+                .environmentObject(model)
+                .environmentObject(router)
+                .environmentObject(player)
         }
         // A player the app opens again where it was left is there from the
         // start, rather than sliding up over the page under it.

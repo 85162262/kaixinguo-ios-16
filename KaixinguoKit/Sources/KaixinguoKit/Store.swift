@@ -1,6 +1,23 @@
+import Combine
 import Foundation
-import Observation
-import Synchronization
+
+/// Locked is a value behind a lock: iOS 16 上没有 Synchronization 的 Mutex，
+/// 用它替掉。
+final class Locked<T>: @unchecked Sendable {
+    private var value: T
+    private let lock = NSLock()
+
+    init(_ value: T) {
+        self.value = value
+    }
+
+    func withLock<R>(_ body: (inout T) throws -> R) rethrows -> R {
+        lock.lock()
+        defer { lock.unlock() }
+        return try body(&value)
+    }
+}
+
 
 /// JSONStore keeps a list of values as JSON, in a file or in the user
 /// defaults. The list itself belongs to its owner on the main actor; the
@@ -23,7 +40,7 @@ public final class JSONStore<T: Codable & Sendable>: Sendable {
         if case .file(let url) = place { url } else { nil }
     }
     private let queue = DispatchQueue(label: "kaixinguo.store", qos: .utility)
-    private let pending = Mutex<[T]?>(nil)
+    private let pending = Locked<[T]?>(nil)
 
     public convenience init(url: URL) {
         self.init(.file(url))
@@ -205,13 +222,13 @@ public struct Watch: Codable, Hashable, Identifiable, Sendable {
 
 /// History keeps the series watched, the latest first, in history.json,
 /// or in a store of its own.
-@MainActor @Observable
-public final class History {
+@MainActor
+public final class History: ObservableObject {
     /// How many series the history keeps.
     public static let max = 200
 
-    public private(set) var list: [Watch]
-    @ObservationIgnored let store: JSONStore<Watch>
+    @Published public private(set) var list: [Watch]
+    let store: JSONStore<Watch>
 
     public convenience init(dir: URL) {
         self.init(store: JSONStore(url: dir.appendingPathComponent("history.json")))
@@ -292,11 +309,11 @@ public struct Fav: Codable, Hashable, Identifiable, Sendable {
 
 /// Favorites keeps the series saved, the latest first, in favorites.json,
 /// or in a store of its own.
-@MainActor @Observable
-public final class Favorites {
-    public private(set) var list: [Fav]
-    @ObservationIgnored private var ids: Set<String>
-    @ObservationIgnored let store: JSONStore<Fav>
+@MainActor
+public final class Favorites: ObservableObject {
+    @Published public private(set) var list: [Fav]
+    private var ids: Set<String>
+    let store: JSONStore<Fav>
 
     public convenience init(dir: URL) {
         self.init(store: JSONStore(url: dir.appendingPathComponent("favorites.json")))

@@ -1,6 +1,5 @@
 import Foundation
 import Network
-import Synchronization
 
 /// StreamServer serves episodes, decrypted, over plain HTTP on the local
 /// network, for a device that fetches the video itself: an Apple TV, or a
@@ -281,7 +280,7 @@ final class HTTPSink: RangeSink, @unchecked Sendable {
         var outstanding = 0
         var ready: [@Sendable () -> Void] = []
     }
-    private let state = Mutex(State())
+    private let state = Locked(State())
 
     init(_ conn: NWConnection) {
         self.conn = conn

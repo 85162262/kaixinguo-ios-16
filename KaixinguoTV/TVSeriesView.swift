@@ -6,7 +6,7 @@ import SwiftUI
 /// play it, its seasons and its episodes.
 struct TVSeriesView: View {
     let id: String
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let sp = model.seriesPage(id)
@@ -14,7 +14,7 @@ struct TVSeriesView: View {
             if let series = sp.series {
                 TVSeriesBody(sp: sp, series: series)
             } else if let error = sp.error {
-                ContentUnavailableView {
+                KXEmptyState {
                     Label("加载失败", systemImage: "wifi.exclamationmark")
                 } description: {
                     Text(friendly(error))
@@ -29,10 +29,10 @@ struct TVSeriesView: View {
 }
 
 private struct TVSeriesBody: View {
-    @Bindable var sp: SeriesPage
+    @ObservedObject var sp: SeriesPage
     let series: Series
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
 
     var body: some View {
         ScrollView {
@@ -126,7 +126,7 @@ private struct TVSeriesBody: View {
 /// TVSeasonRow is the seasons of a series in several, this one chosen;
 /// seasons still to come show, but can't be chosen yet.
 struct TVSeasonRow: View {
-    let sp: SeriesPage
+    @ObservedObject var sp: SeriesPage
     let choose: (Season) -> Void
 
     var body: some View {

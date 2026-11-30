@@ -6,7 +6,7 @@ import SwiftUI
 /// about, a way to play it, and its seasons and episodes.
 struct SeriesView: View {
     let id: String
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let sp = model.seriesPage(id)
@@ -14,7 +14,7 @@ struct SeriesView: View {
             if let series = sp.series {
                 SeriesBody(sp: sp, series: series)
             } else if let error = sp.error {
-                ContentUnavailableView {
+                KXEmptyState {
                     Label("加载失败", systemImage: "wifi.exclamationmark")
                 } description: {
                     Text(friendly(error))
@@ -31,10 +31,10 @@ struct SeriesView: View {
 }
 
 private struct SeriesBody: View {
-    let sp: SeriesPage
+    @ObservedObject var sp: SeriesPage
     let series: Series
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
     @Environment(\.horizontalSizeClass) private var hsize
     @State private var expanded = false
     @State private var titleInBar = false
@@ -146,7 +146,7 @@ private struct SeriesBody: View {
                 Label(saved ? "已收藏" : "收藏", systemImage: saved ? "star.fill" : "star")
                     .font(.body.weight(.semibold))
                     .padding(.vertical, 4)
-                    .contentTransition(.symbolEffect(.replace))
+                    .contentTransition(.opacity)
             }
             .buttonStyle(.bordered)
             .tint(.primary)
@@ -186,7 +186,7 @@ private struct SeriesBody: View {
 /// SeasonChips shows the seasons of a series in several, this one chosen;
 /// seasons still to come show, but can't be chosen yet.
 struct SeasonChips: View {
-    let sp: SeriesPage
+    @ObservedObject var sp: SeriesPage
     let choose: (Season) -> Void
 
     var body: some View {
@@ -204,7 +204,7 @@ struct SeasonChips: View {
 
 /// PartPicker chooses which hundred episodes show, for long series.
 struct PartPicker: View {
-    @Bindable var sp: SeriesPage
+    @ObservedObject var sp: SeriesPage
     @Environment(\.horizontalSizeClass) private var hsize
 
     var body: some View {
@@ -224,7 +224,7 @@ struct PartPicker: View {
 
 /// EpisodeGrid is the episodes of the part showing, to tap.
 struct EpisodeGrid: View {
-    let sp: SeriesPage
+    @ObservedObject var sp: SeriesPage
     let current: Int
     var watched: Set<Int> = []
     var minWidth: CGFloat = 50

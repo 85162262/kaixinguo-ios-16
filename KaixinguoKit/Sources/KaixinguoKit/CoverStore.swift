@@ -2,7 +2,6 @@ import CoreGraphics
 import CryptoKit
 import Foundation
 import ImageIO
-import Synchronization
 import UniformTypeIdentifiers
 
 /// CoverStore downloads posters once, keeps them on disk as JPEG, scaled
@@ -17,7 +16,7 @@ public final class CoverStore: Sendable {
     // NSCache is safe to use from any thread.
     nonisolated(unsafe) private let memory: NSCache<NSString, Cover>
     private let session: URLSession
-    private let loading = Mutex<[String: Task<Cover?, Never>]>([:])
+    private let loading = Locked<[String: Task<Cover?, Never>]>([:])
 
     /// Cover is a decoded poster, shareable between threads.
     final class Cover: Sendable {

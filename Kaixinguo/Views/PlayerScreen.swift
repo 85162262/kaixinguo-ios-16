@@ -10,7 +10,7 @@ import SwiftUI
 /// one before. A while after the last touch, as the video plays, all but
 /// the video fades away; a tap brings it back.
 struct PlayerScreen: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(\.horizontalSizeClass) private var hsize
     @Environment(\.verticalSizeClass) private var vsize
     @Environment(\.scenePhase) private var phase
@@ -18,7 +18,7 @@ struct PlayerScreen: View {
     @State private var searching = false
     @State private var resumeAfterSearch = false
     @AppStorage(VideoLayout.key) private var layout = VideoLayout.fit
-    private let hud = PlayerHost.shared.hud
+    @ObservedObject private var hud = PlayerHost.shared.hud
 
     var body: some View {
         let landscape = vsize == .compact // a phone on its side: the video alone
@@ -67,8 +67,8 @@ struct PlayerScreen: View {
             Rotation.shared.release()
             PlayerHost.shared.restoreBrightness()
         }
-        .onChange(of: phase) {
-            if phase == .background {
+        .onChange(of: phase) { p in
+            if p == .background {
                 PlayerHost.shared.restoreBrightness()
             }
         }
@@ -116,9 +116,9 @@ private struct VideoArea: View {
     /// video, or the episodes beside it.
     var episodes: (() -> Void)?
     var search: () -> Void
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var across = false // whether the video's place is wider than tall
-    private let hud = PlayerHost.shared.hud
+    @ObservedObject private var hud = PlayerHost.shared.hud
 
     var body: some View {
         // Filling cuts off only a little of a video the same way round as
@@ -129,7 +129,7 @@ private struct VideoArea: View {
             PlayerControllerView(player: model.player, fill: fill)
                 .offset(y: hud.offset)
                 .ignoresSafeArea(edges: landscape ? .all : layout == .fill ? .vertical : .top)
-                .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { across = $0 }
+                .kxOnSizeChange { across = $0.width > $0.height }
             if model.player.external {
                 CastMark()
             } else {
@@ -161,7 +161,7 @@ private struct VideoArea: View {
 /// spinner while it loads or waits for more, or what went wrong. Swipes go
 /// through it, to the episodes either side.
 private struct PlayerOverlay: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -204,7 +204,7 @@ private struct PlayerOverlay: View {
 /// system's controls are hidden: space pauses it or plays it on, and the
 /// arrows left and right go back or on ten seconds.
 private struct KeyControls: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -225,7 +225,7 @@ private struct KeyControls: View {
 /// CastMark covers the video while it plays on an AirPlay device: what it
 /// plays on. Taps and swipes go through it, as on the video.
 private struct CastMark: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -251,7 +251,7 @@ private struct CastMark: View {
 
 /// PauseMark says the video is paused; a tap anywhere on it plays on.
 private struct PauseMark: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -273,7 +273,7 @@ private struct PauseMark: View {
 private struct TopBar: View {
     var landscape: Bool
     var search: () -> Void
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -331,7 +331,7 @@ private struct TopBar: View {
 
 /// SpeedMenu shows the speed the video plays at, and changes it.
 private struct SpeedMenu: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -391,7 +391,7 @@ private struct CastButton: UIViewRepresentable {
 /// always a way back, even to a series shot upright.
 private struct RotateButton: View {
     var landscape: Bool
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     private let rotation = Rotation.shared
 
     var body: some View {
@@ -411,7 +411,7 @@ private struct RotateButton: View {
 
 /// SpeedPicker is the speeds to play at, the one playing ticked.
 private struct SpeedPicker: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -430,8 +430,8 @@ private struct SpeedPicker: View {
 /// takes the screen, when to stop and whether danmaku show; and saves the
 /// series, or opens its page.
 private struct MoreMenu: View {
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
     @AppStorage(danmakuKey) private var danmaku = true
     @AppStorage(VideoLayout.key) private var layout = VideoLayout.fit
 
@@ -504,8 +504,8 @@ private struct MoreMenu: View {
                 .contentShape(Rectangle())
         }
         .accessibilityLabel("更多")
-        .onChange(of: danmaku) { PlayerHost.shared.hud.poke() }
-        .onChange(of: layout) { PlayerHost.shared.hud.poke() }
+        .onChange(of: danmaku) { _ in PlayerHost.shared.hud.poke() }
+        .onChange(of: layout) { _ in PlayerHost.shared.hud.poke() }
     }
 }
 
@@ -534,7 +534,7 @@ private enum VideoLayout: String, CaseIterable {
 /// ProgressBar is how far the episode has got, along the bottom of the
 /// video; dragging along it moves there.
 private struct ProgressBar: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var dragged: Double? // where a drag is, as a fraction
 
     var body: some View {
@@ -617,8 +617,8 @@ private func clock(_ s: Double) -> String {
 /// which way to swipe to lock it on or turn it off; and, for a moment, what
 /// a swipe did.
 private struct SpeedHint: View {
-    @Environment(AppModel.self) private var model
-    private let hud = PlayerHost.shared.hud
+    @EnvironmentObject private var model: AppModel
+    @ObservedObject private var hud = PlayerHost.shared.hud
 
     var body: some View {
         let player = model.player
@@ -648,8 +648,9 @@ private struct SpeedHint: View {
         .animation(.easeOut(duration: 0.15), value: holding)
         .animation(.easeOut(duration: 0.15), value: hud.swiped)
         .animation(.easeOut(duration: 0.25), value: hud.toast)
-        .sensoryFeedback(.impact(weight: .medium), trigger: holding) { _, on in on }
-        .sensoryFeedback(.selection, trigger: hud.swiped) { _, _ in holding }
+        // iOS 16 没有 .sensoryFeedback：换成对状态变化自己发触感。
+        .onChange(of: holding) { on in if on { KXFeedback.play(.medium) } }
+        .onChange(of: hud.swiped) { _ in if holding { KXFeedback.play(.selection) } }
         .task(id: hud.toast) {
             guard hud.toast != nil else { return }
             try? await Task.sleep(for: .seconds(2))
@@ -668,8 +669,7 @@ private struct SpeedHint: View {
         }
         return HStack(spacing: 6) {
             Image(systemName: icon)
-                .symbolEffect(locked ? .bounce.up : .bounce.down, options: .repeat(.periodic(delay: 0.4)),
-                              isActive: !swiped)
+                .scaleEffect(swiped ? 1 : 1.06)
             Text(text)
         }
         .font(.footnote.weight(.medium))
@@ -689,7 +689,7 @@ private func restoring(_ rate: Float) -> String {
 /// side of the video sets, as it goes: the volume past 100% in orange, and
 /// a mark where the system's loudest ends.
 private struct LevelHint: View {
-    private let hud = PlayerHost.shared.hud
+    @ObservedObject private var hud = PlayerHost.shared.hud
 
     var body: some View {
         ZStack {
@@ -725,7 +725,8 @@ private struct LevelHint: View {
                 .padding(.vertical, 10)
                 .background(.black.opacity(0.6), in: Capsule())
                 .transition(.opacity)
-                .sensoryFeedback(.impact(weight: .light), trigger: over) // past the system's loudest, and back
+                // past the system's loudest, and back
+                .onChange(of: over) { _ in KXFeedback.play(.light) }
             }
         }
         .padding(.top, 12)
@@ -767,9 +768,9 @@ private extension View {
 /// the video's own taps, which then go missing now and then.
 private struct ChromeTimer: View {
     var busy: Bool // something else on screen, which the controls stay for
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
-    private let hud = PlayerHost.shared.hud
+    @ObservedObject private var hud = PlayerHost.shared.hud
 
     /// How long the controls stay after the last touch, as the video plays;
     /// Debug builds take `-KXChromeFor <seconds>`, so the UI tests have time
@@ -794,7 +795,7 @@ private struct ChromeTimer: View {
                 guard !Task.isCancelled else { return }
                 withAnimation(.easeInOut(duration: 0.3)) { hud.chrome = false }
             }
-            .onChange(of: stopped) {
+            .onChange(of: stopped) { _ in
                 if stopped {
                     hud.showChrome()
                 }
@@ -836,7 +837,7 @@ private struct ChromeKey: Hashable {
 private struct EpisodeBar: View {
     var over = false
     var open: () -> Void
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let total = model.player.page?.episodes.count ?? 0
@@ -868,7 +869,7 @@ private struct EpisodeBar: View {
 /// PreviousButton and NextButton move between episodes; the arrows up and
 /// down of a keyboard do too.
 private struct PreviousButton: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         Button { model.player.step(-1) } label: {
@@ -880,7 +881,7 @@ private struct PreviousButton: View {
 }
 
 private struct NextButton: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         Button { model.player.step(1) } label: {
@@ -897,7 +898,7 @@ private struct NextButton: View {
 struct EpisodePanel: View {
     var steps = false
     var picked: () -> Void = {}
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let player = model.player
@@ -944,7 +945,7 @@ struct EpisodePanel: View {
                         .padding(16)
                     }
                     .onAppear { proxy.scrollTo(player.number, anchor: .center) }
-                    .onChange(of: player.number) {
+                    .onChange(of: player.number) { _ in
                         withAnimation { proxy.scrollTo(player.number, anchor: .center) }
                     }
                 }
@@ -967,7 +968,7 @@ struct EpisodePanel: View {
 /// back button beside the field goes back to the episode.
 private struct PlayerSearch: View {
     var close: (Card?) -> Void
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var text = ""
     @State private var query = ""
     @State private var suggestions: [String] = []
@@ -1020,7 +1021,7 @@ private struct PlayerSearch: View {
         .background(Color(.systemBackground).ignoresSafeArea())
         .environment(\.playCard, PlayCard { close($0) })
         .onAppear { focused = true }
-        .onChange(of: text) {
+        .onChange(of: text) { _ in
             if text.isEmpty {
                 query = ""
             }
@@ -1332,14 +1333,14 @@ final class PlayerHost: NSObject, @MainActor AVPlayerViewControllerDelegate, UIG
 /// phone is held, and upright again. The way pressed holds until the phone
 /// is turned that way too, when the screen goes back to following the
 /// phone; and as the player closes.
-@MainActor @Observable
-final class Rotation {
+@MainActor
+final class Rotation: ObservableObject {
     static let shared = Rotation()
 
     /// The way a press turned the screen, while the phone isn't turned so:
     /// `.landscape` or `.portrait`.
-    private(set) var held: UIInterfaceOrientationMask?
-    @ObservationIgnored private var observer: Any?
+    @Published private(set) var held: UIInterfaceOrientationMask?
+    private var observer: Any?
 
     private init() {
         UIDevice.current.beginGeneratingDeviceOrientationNotifications()
@@ -1408,30 +1409,30 @@ final class Rotation {
 /// PlayerHUD is what the fingers on the video are doing, for what shows
 /// over it: a press and hold as it goes, the video following a swipe, and
 /// a word on what the last one did.
-@MainActor @Observable
-final class PlayerHUD {
+@MainActor
+final class PlayerHUD: ObservableObject {
     /// Whether the controls over the video show: they fade a while after
     /// the last touch as the video plays, and a tap brings them back.
-    var chrome = true
+    @Published var chrome = true
     /// How many touches on the video and its controls have ended, each
     /// keeping the controls a while longer; and what keeps them while it
     /// goes on: a finger dragging along the progress bar, the AirPlay
     /// devices to pick from.
-    var touches = 0
-    var scrubbing = false
-    var picking = false
+    @Published var touches = 0
+    @Published var scrubbing = false
+    @Published var picking = false
     /// The brightness or volume a swipe at the side sets, while it shows;
     /// and whether the swipe goes on.
-    var level: Level?
-    var adjusting = false
-    var holding = false
+    @Published var level: Level?
+    @Published var adjusting = false
+    @Published var holding = false
     /// Whether the held finger has swiped far enough that letting go flips
     /// the lock.
-    var swiped = false
+    @Published var swiped = false
     /// How far the video has followed a swipe up or down.
-    var offset: CGFloat = 0
+    @Published var offset: CGFloat = 0
     /// What the last gesture did, or couldn't, said for a moment.
-    var toast: String?
+    @Published var toast: String?
 
     struct Level: Equatable {
         enum Kind { case brightness, volume }

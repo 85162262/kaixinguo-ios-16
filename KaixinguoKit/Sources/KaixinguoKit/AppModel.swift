@@ -1,41 +1,54 @@
+import Combine
 import Foundation
-import Observation
 import Openhongguo
 
 /// AppModel is the state the app shows. It belongs to the main actor:
 /// work elsewhere hands its results back to it.
-@MainActor @Observable
-public final class AppModel {
-    @ObservationIgnored public let catalog: any Catalog
+@MainActor
+public final class AppModel: ObservableObject {
+    public let catalog: any Catalog
     public let history: History
     public let favorites: Favorites
-    @ObservationIgnored public let covers: CoverStore
-    @ObservationIgnored let cacheDir: URL
+    public let covers: CoverStore
+    let cacheDir: URL
     /// The player, made once the model is: it refers back to it.
-    @ObservationIgnored private var _player: Player!
+    private var _player: Player!
     public var player: Player { _player }
 
     // The catalog.
     public let home: Feed
-    @ObservationIgnored var feeds: [String: Feed] = [:]
-    public private(set) var rankContents: [RankContent] = []
+    var feeds: [String: Feed] = [:]
+    @Published public private(set) var rankContents: [RankContent] = []
     /// The chart content chosen; empty for the one the server chose.
-    public var rankContent = ""
+    @Published public var rankContent = ""
     /// The board chosen; empty for the one the server chose.
-    public var rankBoard = ""
+    @Published public var rankBoard = ""
     /// The day of new releases chosen; empty for today.
-    public var newDate = ""
-    public private(set) var newDates: [String] = []
-    public private(set) var hot: HotSearch?
-    public private(set) var hotLoading = false
-    public private(set) var hotError: Error?
+    @Published public var newDate = ""
+    @Published public private(set) var newDates: [String] = []
+    @Published public private(set) var hot: HotSearch?
+    @Published public private(set) var hotLoading = false
+    @Published public private(set) var hotError: Error?
 
     // Series.
-    @ObservationIgnored var series: [String: SeriesPage] = [:]
+    var series: [String: SeriesPage] = [:]
 
     // Where the viewer was, for the next launch.
-    @ObservationIgnored let sessions: JSONStore<Session>
-    @ObservationIgnored var savedSession: Session?
+    let sessions: JSONStore<Session>
+    var savedSession: Session?
+
+    /// iOS 16 没有 Observation 的自动依赖追踪：子模型（播放器、各列表、
+    /// 剧集页）一处变化，就让 AppModel 自己的 objectWillChange 也发一次，
+    /// 这样只订阅 AppModel 的视图也能跟着刷新。
+    private var childCancels = Set<AnyCancellable>()
+
+    func forward(_ child: ObservableObject) {
+        child.objectWillChange
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &childCancels)
+    }
+
+
 
     public convenience init(catalog: any Catalog, dataDir: URL, cacheDir: URL) {
         self.init(catalog: catalog, history: History(dir: dataDir), favorites: Favorites(dir: dataDir),
@@ -54,6 +67,10 @@ public final class AppModel {
         covers = CoverStore(dir: cacheDir.appendingPathComponent("covers"))
         home = Feed(fetch: Self.discover(catalog))
         _player = Player(app: self)
+        forward(history)
+        forward(favorites)
+        forward(home)
+        forward(_player)
         // Last launch's recommendations show at once; fresh ones join them.
         let cached = loadHomeCache()
         if !cached.isEmpty {
@@ -121,6 +138,7 @@ public final class AppModel {
         }
         let f = make()
         feeds[key] = f
+        forward(f)
         return f
     }
 

@@ -1,31 +1,34 @@
+import Combine
 import Foundation
-import Observation
 
 /// Feed is a list of series loaded a page at a time. It belongs to the
 /// main actor.
-@MainActor @Observable
-public final class Feed {
+///
+/// iOS 16 版：原来的 @Observable（iOS 17 起才有）换成 ObservableObject，
+/// 视图那边用 @ObservedObject / @EnvironmentObject 订阅。
+@MainActor
+public final class Feed: ObservableObject {
     public typealias Fetcher = @Sendable (_ cursor: String) async throws -> FeedPage
 
-    @ObservationIgnored let fetch: Fetcher?
-    public private(set) var cards: [Card] = []
-    @ObservationIgnored var seen = Set<String>()
-    @ObservationIgnored var cursor = ""
-    public private(set) var more = true
-    public internal(set) var started = false
-    public private(set) var loading = false
+    let fetch: Fetcher?
+    @Published public private(set) var cards: [Card] = []
+    @Published var seen = Set<String>()
+    @Published var cursor = ""
+    @Published public private(set) var more = true
+    @Published public internal(set) var started = false
+    @Published public private(set) var loading = false
     /// The cards came from the disk cache: the first page replaces them.
-    public internal(set) var stale = false
-    public private(set) var error: Error?
-    @ObservationIgnored var errorAt = Date.distantPast
+    @Published public internal(set) var stale = false
+    @Published public private(set) var error: Error?
+    @Published var errorAt = Date.distantPast
     /// Retries made by themselves since the last success.
-    @ObservationIgnored var tries = 0
+    @Published var tries = 0
     /// Whether a retry is on its way by itself.
-    public private(set) var retrying = false
+    @Published public private(set) var retrying = false
 
-    @ObservationIgnored var onPage: ((FeedPage) -> Void)?
+    var onPage: ((FeedPage) -> Void)?
     /// Sorts the cards after each page, when set.
-    @ObservationIgnored var order: (([Card]) -> [Card])?
+    var order: (([Card]) -> [Card])?
 
     public init(fetch: Fetcher?) {
         self.fetch = fetch

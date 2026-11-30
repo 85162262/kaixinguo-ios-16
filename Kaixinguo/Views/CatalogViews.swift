@@ -4,7 +4,7 @@ import SwiftUI
 
 /// DiscoverView is the recommended series.
 struct DiscoverView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         FeedGrid(feed: model.home, empty: "暂时没有推荐")
@@ -15,7 +15,7 @@ struct DiscoverView: View {
 
 /// RankView is the charts: a kind of series, and its boards.
 struct RankView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let feed = model.rankFeed
@@ -55,7 +55,7 @@ struct RankView: View {
 
 /// NewReleasesView is the calendar of new series, two weeks either side.
 struct NewReleasesView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let feed = model.newFeed
@@ -79,12 +79,11 @@ struct NewReleasesView: View {
 /// SearchView searches the series; before a search, it shows what people
 /// search for.
 struct SearchView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
     @State private var suggestions: [String] = []
 
     var body: some View {
-        @Bindable var router = router
         let query = router.searchQuery
         Group {
             if query.isEmpty {
@@ -103,7 +102,7 @@ struct SearchView: View {
             }
         }
         .onSubmit(of: .search) { submit(router.searchText) }
-        .onChange(of: router.searchText) {
+        .onChange(of: router.searchText) { _ in
             if router.searchText.isEmpty {
                 router.searchQuery = ""
             }
@@ -127,7 +126,7 @@ struct SearchView: View {
 /// HotView is the hot-search boards.
 struct HotView: View {
     var search: (String) -> Void
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         Group {
@@ -145,7 +144,7 @@ struct HotView: View {
                 }
                 .refreshable { await model.reloadHot() }
             } else if let error = model.hotError {
-                ContentUnavailableView {
+                KXEmptyState {
                     Label("加载失败", systemImage: "wifi.exclamationmark")
                 } description: {
                     Text(friendly(error))
@@ -163,8 +162,8 @@ struct HotView: View {
 
 /// MineView is what the viewer watched and saved.
 struct MineView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
     @State private var settings = false
 
     var body: some View {
@@ -185,7 +184,7 @@ struct MineView: View {
             }
             section("收藏")
             if saved.isEmpty {
-                ContentUnavailableView("还没有收藏", systemImage: "star",
+                KXEmptyState("还没有收藏", systemImage: "star",
                                        description: Text("在剧集页点「收藏」，或者长按海报，想看的就存下来。"))
                     .padding(.top, 40)
             } else {
@@ -200,7 +199,7 @@ struct MineView: View {
         }
         .sheet(isPresented: $settings) {
             NavigationStack { SignerSettingsView() }
-                .environment(model)
+                .environmentObject(model)
         }
     }
 
@@ -218,7 +217,7 @@ struct MineView: View {
 /// way to go on.
 struct WatchCard: View {
     let watch: Watch
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         NavigationLink(value: Route.series(watch.seriesID)) {

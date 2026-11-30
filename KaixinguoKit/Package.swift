@@ -6,7 +6,7 @@ import PackageDescription
 
 let package = Package(
     name: "KaixinguoKit",
-    platforms: [.iOS(.v18), .tvOS(.v18), .macOS(.v15)],
+    platforms: [.iOS(.v16), .tvOS(.v16), .macOS(.v13)],
     products: [
         .library(name: "KaixinguoKit", targets: ["KaixinguoKit"]),
     ],

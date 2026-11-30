@@ -1,7 +1,6 @@
 import Foundation
 import Openhongguo
 import Security
-import Synchronization
 
 /// FallbackCatalog asks the SDK's client, which signs with the SDK's
 /// built-in signing. Playback, which the server's changes to signing broke
@@ -28,7 +27,7 @@ public final class FallbackCatalog: Catalog {
         var remote: (any Catalog)?
         var until = Date.distantPast // remote first until then
     }
-    private let state = Mutex(State())
+    private let state = Locked(State())
 
     /// A catalog that signs with local's built-in signing, and whose
     /// playback falls back to the service store keeps, made by makeRemote.
@@ -199,7 +198,7 @@ public struct SignerStore: Sendable {
 
     /// One that keeps the settings only while the process runs.
     public static func memory(_ initial: SignerSettings = SignerSettings()) -> SignerStore {
-        let kept = Mutex(initial)
+        let kept = Locked(initial)
         return SignerStore(load: { kept.withLock { $0 } }, save: { s in kept.withLock { $0 = s } })
     }
 }

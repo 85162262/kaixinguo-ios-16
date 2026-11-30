@@ -32,8 +32,8 @@ struct KaixinguoTVApp: App {
         WindowGroup {
             if let model {
                 TVRootView()
-                    .environment(model)
-                    .environment(router)
+                    .environmentObject(model)
+                    .environmentObject(router)
                     #if DEBUG
                     // `-KXOpen kaixinguo://…` at launch opens the link: how
                     // screenshots and tests reach a page without a remote.
@@ -44,14 +44,14 @@ struct KaixinguoTVApp: App {
                     }
                     #endif
             } else {
-                ContentUnavailableView("开心果打不开", systemImage: "exclamationmark.triangle", description: Text(startError))
+                KXEmptyState("开心果打不开", systemImage: "exclamationmark.triangle", description: Text(startError))
             }
         }
-        .onChange(of: phase) {
-            if phase != .active {
+        .onChange(of: phase) { p in
+            if p != .active {
                 model?.player.recordProgress()
             }
-            if phase == .background {
+            if p == .background {
                 model?.flush()
             }
         }
@@ -61,33 +61,33 @@ struct KaixinguoTVApp: App {
 /// TVRootView is the tabs along the top, the pages pushed in each, and the
 /// player over everything.
 struct TVRootView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
 
     var body: some View {
-        @Bindable var router = router
         let player = model.player
         TabView(selection: $router.tab) {
-            Tab("推荐", systemImage: "house", value: Router.Tab.discover) {
-                stack(.discover) { TVDiscoverView() }
-            }
-            Tab("排行榜", systemImage: "chart.bar", value: Router.Tab.rank) {
-                stack(.rank) { TVRankView() }
-            }
-            Tab("新剧", systemImage: "calendar", value: Router.Tab.new) {
-                stack(.new) { TVNewView() }
-            }
-            Tab("我的", systemImage: "star", value: Router.Tab.mine) {
-                stack(.mine) { TVMineView() }
-            }
-            Tab(value: Router.Tab.search, role: .search) {
-                stack(.search) { TVSearchView() }
-            }
+            stack(.discover) { TVDiscoverView() }
+                .tabItem { Label("推荐", systemImage: "house") }
+                .tag(Router.Tab.discover)
+            stack(.rank) { TVRankView() }
+                .tabItem { Label("排行榜", systemImage: "chart.bar") }
+                .tag(Router.Tab.rank)
+            stack(.new) { TVNewView() }
+                .tabItem { Label("新剧", systemImage: "calendar") }
+                .tag(Router.Tab.new)
+            stack(.mine) { TVMineView() }
+                .tabItem { Label("我的", systemImage: "star") }
+                .tag(Router.Tab.mine)
+            stack(.search) { TVSearchView() }
+                .tabItem { Label("搜索", systemImage: "magnifyingglass") }
+                .tag(Router.Tab.search)
         }
         .fullScreenCover(isPresented: Binding(get: { player.isPresented }, set: { if !$0 { player.leave() } })) {
             TVPlayerView()
-                .environment(model)
-                .environment(router)
+                .environmentObject(model)
+                .environmentObject(router)
+                .environmentObject(player)
         }
     }
 

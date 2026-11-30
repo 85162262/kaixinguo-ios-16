@@ -4,7 +4,8 @@ import SwiftUI
 /// FeedGrid is a feed's posters, loading the next page as the viewer nears
 /// the end, with what goes above them.
 struct FeedGrid<Header: View>: View {
-    let feed: Feed
+    // iOS 16 没有 Observation：列表自己的变化要单独订阅，否则翻页后不刷新。
+    @ObservedObject var feed: Feed
     let empty: String
     @ViewBuilder var header: () -> Header
 
@@ -63,7 +64,7 @@ struct CardGrid: View {
 /// it instead. A long press saves it.
 struct CardView: View {
     let card: Card
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(\.playCard) private var playCard
 
     var body: some View {
@@ -123,7 +124,14 @@ struct PlayCard {
 }
 
 extension EnvironmentValues {
-    @Entry var playCard: PlayCard?
+    private struct PlayCardKey: EnvironmentKey {
+        static let defaultValue: PlayCard? = nil
+    }
+
+    var playCard: PlayCard? {
+        get { self[PlayCardKey.self] }
+        set { self[PlayCardKey.self] = newValue }
+    }
 }
 
 /// Chip is a capsule that chooses one of a few, as a chart or a day.

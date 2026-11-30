@@ -32,8 +32,8 @@ struct KaixinguoApp: App {
         WindowGroup {
             if let model {
                 RootView()
-                    .environment(model)
-                    .environment(router)
+                    .environmentObject(model)
+                    .environmentObject(router)
                     .onOpenURL { router.openLink($0, model) }
                     #if DEBUG
                     // `-KXOpen kaixinguo://…` at launch opens the link, without the
@@ -45,14 +45,14 @@ struct KaixinguoApp: App {
                     }
                     #endif
             } else {
-                ContentUnavailableView("开心果打不开", systemImage: "exclamationmark.triangle", description: Text(startError))
+                KXEmptyState("开心果打不开", systemImage: "exclamationmark.triangle", description: Text(startError))
             }
         }
-        .onChange(of: phase) {
-            if phase != .active {
+        .onChange(of: phase) { p in
+            if p != .active {
                 model?.player.recordProgress() // to the second, should the app not come back
             }
-            if phase == .background {
+            if p == .background {
                 model?.flush() // what was saved last reaches the disk
             }
         }

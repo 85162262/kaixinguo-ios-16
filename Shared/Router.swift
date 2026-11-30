@@ -1,3 +1,4 @@
+import Combine
 import KaixinguoKit
 import SwiftUI
 
@@ -7,17 +8,19 @@ enum Route: Hashable {
 }
 
 /// Router is where the viewer is: the tab, and the pages pushed in each.
-@MainActor @Observable
-final class Router {
+@MainActor
+final class Router: ObservableObject {
     enum Tab: String, Hashable {
         case discover, rank, new, mine, search
     }
 
-    var tab: Tab = .discover
-    var paths: [Tab: [Route]] = [:]
+    @Published var tab: Tab = .discover
+    @Published var paths: [Tab: [Route]] = [:]
     /// What the search field holds, and the search whose results show.
-    var searchText = ""
-    var searchQuery = ""
+    @Published var searchText = ""
+    @Published var searchQuery = ""
+    /// Where the session's saving listens.
+    private var cancels = Set<AnyCancellable>()
 
     func path(_ t: Tab) -> Binding<[Route]> {
         Binding(get: { self.paths[t] ?? [] }, set: { self.paths[t] = $0 })
@@ -91,12 +94,17 @@ extension Router {
     /// opens there again: the pages, and the episode, even as picture in
     /// picture goes on to the next one with the app in the background.
     func keep(_ model: AppModel) {
-        let s = withObservationTracking {
-            session(model)
-        } onChange: {
-            Task { @MainActor in self.keep(model) }
-        }
-        model.save(s)
+        // iOS 16 没有 Observation 的 withObservationTracking：路由器或模型
+        // 有任何变化，稍等一下就存一次，避免连点页面时每个变化都写盘。
+        cancels.removeAll()
+        model.objectWillChange
+            .merge(with: objectWillChange)
+            .debounce(for: .milliseconds(250), scheduler: DispatchQueue.main)
+            .sink { [weak self, weak model] _ in
+                guard let self, let model else { return }
+                model.save(self.session(model))
+            }
+            .store(in: &cancels)
     }
 
     /// Whether to open as on the first launch, rather than where the last

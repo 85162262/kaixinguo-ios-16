@@ -1,5 +1,5 @@
 import Foundation
-import Observation
+import Combine
 import Openhongguo
 
 /// DanmakuReel is the danmaku of an episode: what viewers wrote as it
@@ -7,18 +7,18 @@ import Openhongguo
 /// the moment it was written. An episode has some tens or hundreds, so the
 /// reel reads them all as the episode starts, and a seek finds them here.
 /// It belongs to the main actor.
-@MainActor @Observable
-public final class DanmakuReel {
+@MainActor
+public final class DanmakuReel: ObservableObject {
     public let seriesID: String
     public let episodeID: String
     /// The danmaku placed so far, in the order they came.
-    public private(set) var flights: [DanmakuFlight] = []
-    private(set) var loading = false
-    @ObservationIgnored private(set) var error: Error?
+    @Published public private(set) var flights: [DanmakuFlight] = []
+    @Published private(set) var loading = false
+    private(set) var error: Error?
     /// When each lane has room for the next danmaku, in seconds into the
     /// episode.
-    @ObservationIgnored var free = Array(repeating: -Double.infinity, count: DanmakuFlight.lanes)
-    @ObservationIgnored var task: Task<Void, Never>?
+    var free = Array(repeating: -Double.infinity, count: DanmakuFlight.lanes)
+    var task: Task<Void, Never>?
 
     init(seriesID: String, episodeID: String) {
         self.seriesID = seriesID

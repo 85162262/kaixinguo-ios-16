@@ -4,8 +4,8 @@ name: Kaixinguo
 options:
   bundleIdPrefix: com.kadaliao
   deploymentTarget:
-    iOS: "18.0"
-    tvOS: "18.0"
+    iOS: "16.0"
+    tvOS: "16.0"
   developmentLanguage: zh-Hans
   createIntermediateGroups: true
 settings:

@@ -9,7 +9,7 @@ import SwiftUI
 /// danmaku's switch; swiping down shows the episode's info, and beside it
 /// the episodes.
 struct TVPlayerView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @AppStorage(danmakuKey) private var danmaku = true
 
     var body: some View {
@@ -17,7 +17,7 @@ struct TVPlayerView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if case .failed(let why) = player.state {
-                ContentUnavailableView {
+                KXEmptyState {
                     Label("播放失败", systemImage: "exclamationmark.triangle")
                 } description: {
                     Text(why)
@@ -45,7 +45,7 @@ struct TVPlayerView: View {
 /// SystemPlayer is the system's player view controller, playing the
 /// player's AVPlayer, with what the app adds to it.
 private struct SystemPlayer: UIViewControllerRepresentable {
-    let model: AppModel
+    @ObservedObject var model: AppModel
     let controls: Controls
 
     /// What the controls added to the system's show: they are made again
@@ -77,7 +77,7 @@ private struct SystemPlayer: UIViewControllerRepresentable {
         let danmaku = UIHostingController(rootView: AnyView(
             DanmakuLayer(size: 40, pitch: 64)
                 .padding(.top, 50)
-                .environment(model)))
+                .environmentObject(model)))
         danmaku.view.backgroundColor = .clear
         danmaku.view.isUserInteractionEnabled = false
         danmaku.safeAreaRegions = []
@@ -90,7 +90,7 @@ private struct SystemPlayer: UIViewControllerRepresentable {
         }
 
         // The episodes, in a tab of the info panel beside the episode's info.
-        let episodes = UIHostingController(rootView: AnyView(TVEpisodeTab().environment(model)))
+        let episodes = UIHostingController(rootView: AnyView(TVEpisodeTab().environmentObject(model)))
         episodes.title = "选集"
         episodes.preferredContentSize = CGSize(width: 0, height: 330)
         vc.customInfoViewControllers = [episodes]
@@ -144,7 +144,7 @@ private struct SystemPlayer: UIViewControllerRepresentable {
 /// focused first, with the episodes either side and the series' seasons;
 /// in the info panel, swiped down from the top while the video plays.
 private struct TVEpisodeTab: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @FocusState private var focused: Int?
 
     var body: some View {
@@ -195,7 +195,7 @@ private struct TVEpisodeTab: View {
                     }
                     .scrollClipDisabled()
                     .onAppear { proxy.scrollTo(player.number, anchor: .center) }
-                    .onChange(of: player.number) { proxy.scrollTo(player.number, anchor: .center) }
+                    .onChange(of: player.number) { _ in proxy.scrollTo(player.number, anchor: .center) }
                 }
                 .focusSection()
             }

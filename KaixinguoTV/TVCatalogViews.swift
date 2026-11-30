@@ -8,7 +8,7 @@ import SwiftUI
 
 /// TVDiscoverView is the recommended series.
 struct TVDiscoverView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         TVFeedGrid(feed: model.home, empty: "暂时没有推荐")
@@ -17,7 +17,7 @@ struct TVDiscoverView: View {
 
 /// TVRankView is the charts: a kind of series, and its boards.
 struct TVRankView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         TVFeedGrid(feed: model.rankFeed, empty: "这个榜单暂时是空的") {
@@ -49,7 +49,7 @@ struct TVRankView: View {
 
 /// TVNewView is the calendar of new series, two weeks either side.
 struct TVNewView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         TVFeedGrid(feed: model.newFeed, empty: "这一天没有新剧") {
@@ -70,12 +70,11 @@ struct TVNewView: View {
 /// complete it to beside the keyboard; before a search, it shows what
 /// people search for.
 struct TVSearchView: View {
-    @Environment(AppModel.self) private var model
-    @Environment(Router.self) private var router
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var router: Router
     @State private var suggestions: [String] = []
 
     var body: some View {
-        @Bindable var router = router
         let query = router.searchQuery
         Group {
             if query.isEmpty {
@@ -114,7 +113,7 @@ struct TVSearchView: View {
 
 /// TVHotView is the hot-search boards, a shelf each.
 struct TVHotView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         Group {
@@ -131,7 +130,7 @@ struct TVHotView: View {
                     }
                 }
             } else if let error = model.hotError {
-                ContentUnavailableView {
+                KXEmptyState {
                     Label("加载失败", systemImage: "wifi.exclamationmark")
                 } description: {
                     Text(friendly(error))
@@ -149,7 +148,7 @@ struct TVHotView: View {
 /// TVMineView is what the viewer watched, on a shelf, and saved, below it,
 /// and the way to the settings at the end.
 struct TVMineView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var settings = false
 
     var body: some View {
@@ -166,7 +165,7 @@ struct TVMineView: View {
                 }
                 Text("收藏").font(.title3.bold())
                 if saved.isEmpty {
-                    ContentUnavailableView("还没有收藏", systemImage: "star",
+                    KXEmptyState("还没有收藏", systemImage: "star",
                                            description: Text("在剧集页选「收藏」，或者在海报上按住确认键，想看的就存下来。"))
                         .frame(maxWidth: .infinity)
                         .padding(.top, 40)
@@ -179,7 +178,7 @@ struct TVMineView: View {
         }
         .sheet(isPresented: $settings) {
             NavigationStack { SignerSettingsView() }
-                .environment(model)
+                .environmentObject(model)
         }
     }
 }
@@ -189,7 +188,7 @@ struct TVMineView: View {
 /// TVFeedGrid is a feed's posters, what goes above them first, loading the
 /// next page as focus nears the end.
 struct TVFeedGrid<Header: View>: View {
-    let feed: Feed
+    @ObservedObject var feed: Feed
     let empty: String
     @ViewBuilder var header: () -> Header
 
@@ -269,7 +268,7 @@ struct TVCard: View {
     static let shelfWidth: CGFloat = 250
 
     let card: Card
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         let saved = model.favorites.has(card.id)
@@ -313,7 +312,7 @@ struct TVCard: View {
 /// way to go on.
 struct TVWatchCard: View {
     let watch: Watch
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {

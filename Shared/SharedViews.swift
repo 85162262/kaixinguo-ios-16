@@ -6,7 +6,7 @@ import SwiftUI
 
 /// FeedState is what a feed with no series yet shows.
 struct FeedState: View {
-    let feed: Feed
+    @ObservedObject var feed: Feed
     let empty: String
 
     var body: some View {
@@ -16,7 +16,7 @@ struct FeedState: View {
                 Text("网络不稳定，正在重试…").font(.footnote).foregroundStyle(.secondary)
             }
         } else if let error = feed.error {
-            ContentUnavailableView {
+            KXEmptyState {
                 Label("加载失败", systemImage: "wifi.exclamationmark")
             } description: {
                 Text(friendly(error))
@@ -27,7 +27,7 @@ struct FeedState: View {
         } else if feed.loading || !feed.started {
             ProgressView()
         } else {
-            ContentUnavailableView(empty, systemImage: "film.stack")
+            KXEmptyState(empty, systemImage: "film.stack")
         }
     }
 }
@@ -52,7 +52,7 @@ struct Poster: View {
 /// CoverImage is a cover filling its frame, fading in as it arrives.
 struct CoverImage: View {
     let url: String
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @State private var loaded: (url: String, image: CGImage)?
 
     var body: some View {
@@ -112,7 +112,7 @@ let danmakuKey = "danmaku"
 struct DanmakuLayer: View {
     /// The size of their type, and the distance from one lane to the next.
     let size: CGFloat, pitch: CGFloat
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @AppStorage(danmakuKey) private var on = true
 
     var body: some View {

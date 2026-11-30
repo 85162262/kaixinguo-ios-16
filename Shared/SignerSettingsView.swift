@@ -6,7 +6,7 @@ import SwiftUI
 /// address answers as a signing service; saving again keeps one that did
 /// not, as it may answer later.
 struct SignerSettingsView: View {
-    @Environment(AppModel.self) private var model
+    @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var url = ""
     @State private var token = ""
@@ -73,8 +73,8 @@ struct SignerSettingsView: View {
             }
         }
         #endif
-        .onChange(of: url) { error = ""; unsure = false }
-        .onChange(of: token) { error = ""; unsure = false }
+        .onChange(of: url) { _ in error = ""; unsure = false }
+        .onChange(of: token) { _ in error = ""; unsure = false }
         .onAppear {
             guard !loaded, let s = model.signing?.settings else { return }
             loaded = true
