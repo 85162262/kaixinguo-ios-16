@@ -5,3 +5,6 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 .DS_Store
+
+# CI 失败日志的临时目录
+/logs/

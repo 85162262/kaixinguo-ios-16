@@ -78,7 +78,7 @@ struct PlayerScreen: View {
         .sheet(isPresented: $showEpisodes) {
             EpisodePanel { showEpisodes = false }
                 .presentationDetents([.medium, .large])
-                .presentationBackground(Color(white: 0.09))
+                .kxPresentationBackground(Color(white: 0.09))
                 .environment(\.colorScheme, .dark)
         }
     }
@@ -1257,7 +1257,9 @@ final class PlayerHost: NSObject, @MainActor AVPlayerViewControllerDelegate, UIG
             }
             withAnimation(.easeIn(duration: 0.2)) {
                 hud.offset = dy < 0 ? -h : h
-            } completion: { [hud] in
+            }
+            // iOS 16 的 withAnimation 没有 completion：动画走完再换集。
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) { [hud] in
                 player.step(d)
                 hud.offset = 0 // the screen black, until the next episode
             }

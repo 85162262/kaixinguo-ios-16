@@ -125,7 +125,7 @@ struct PlayCard {
 
 extension EnvironmentValues {
     private struct PlayCardKey: EnvironmentKey {
-        static let defaultValue: PlayCard? = nil
+        static var defaultValue: PlayCard? { nil }
     }
 
     var playCard: PlayCard? {

@@ -54,14 +54,12 @@ private struct SeriesBody: View {
                 }
                 episodes(wide: wide)
             }
+            .kxScrollOffset()
         }
+        .coordinateSpace(name: "kxScroll")
         .scrollIndicators(.hidden)
         .modifier(HeroUnderBar())
-        .onScrollGeometryChange(for: Bool.self) { g in
-            g.contentOffset.y + g.contentInsets.top > (wide ? 260 : 170)
-        } action: { _, past in
-            titleInBar = past
-        }
+        .kxOnScrollPast(wide ? 260 : 170) { titleInBar = $0 }
         .navigationTitle(titleInBar ? series.title : "")
     }
 

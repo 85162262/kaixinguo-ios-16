@@ -193,7 +193,6 @@ private struct TVEpisodeTab: View {
                         }
                         .padding(.vertical, 16) // room for a button to lift
                     }
-                    .scrollClipDisabled()
                     .onAppear { proxy.scrollTo(player.number, anchor: .center) }
                     .onChange(of: player.number) { _ in proxy.scrollTo(player.number, anchor: .center) }
                 }

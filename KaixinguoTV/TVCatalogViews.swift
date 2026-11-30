@@ -254,7 +254,6 @@ struct TVShelf<Content: View>: View {
                 LazyHStack(alignment: .top, spacing: 48) { content() }
                     .padding(.vertical, 36) // room for a poster to lift
             }
-            .scrollClipDisabled()
         }
         .focusSection()
     }
@@ -420,7 +419,6 @@ struct TVChipRow<ID: Hashable, Content: View>: View {
                 HStack(spacing: 24) { content() }
                     .padding(.vertical, 12) // room for a button to lift
             }
-            .scrollClipDisabled()
             .onAppear {
                 if let selected {
                     proxy.scrollTo(selected, anchor: .center)
