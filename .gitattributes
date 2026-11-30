@@ -1,0 +1,5 @@
+# 统一用 LF：build_ipa.sh 在 macOS 上要能直接执行
+* text=auto eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.md text eol=lf

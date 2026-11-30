@@ -1,0 +1,82 @@
+name: build-ipa
+
+# 在 GitHub 的 macOS 机器上打未签名 IPA，不需要自己有 Mac。
+# 触发：推一个 v* 标签，或手动 Run workflow。成功后 IPA 发到 Releases，
+# 失败时把编译日志推到 ci-logs 分支，方便直接读。
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 打印工具链版本
+        run: |
+          xcodebuild -version
+          xcodegen --version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: 生成工程并打未签名 IPA
+        run: |
+          set -o pipefail
+          chmod +x build_ipa.sh
+          ./build_ipa.sh 2>&1 | tee build.log
+
+      - name: 校验产物
+        run: |
+          set -eu
+          ls -lh build/*.ipa
+          shasum -a 256 build/*.ipa | tee build/SHA256SUMS.txt
+          unzip -l build/*.ipa | head -20
+
+      - name: 发到 Release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="${GITHUB_REF_NAME}"
+          notes="未签名 IPA（macos-26 / Xcode 26 构建）。用 Sideloadly、AltStore 等自签后安装。"
+          gh release create "$tag" build/*.ipa build/SHA256SUMS.txt \
+            --title "开心果 iOS ${tag}（未签名 IPA）" \
+            --notes "$notes" || \
+          gh release upload "$tag" build/*.ipa build/SHA256SUMS.txt --clobber
+
+      - name: 保留构建日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: 失败时把日志推到 ci-logs 分支
+        if: failure()
+        run: |
+          set -eu
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan ci-logs || git checkout ci-logs
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p logs
+          if [ -f build.log ]; then
+            cp build.log "logs/${GITHUB_REF_NAME}-$(date +%s).log"
+          else
+            echo "没有生成 build.log" > logs/last.log
+          fi
+          git add -A logs
+          git commit -m "构建失败日志 ${GITHUB_REF_NAME}" || true
+          git push -f origin ci-logs
