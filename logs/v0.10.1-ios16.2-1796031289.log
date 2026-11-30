@@ -1,0 +1,153 @@
+[1/3] 生成工程
+[2/3] 归档 0.10.1 (18)
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:77:16: error: static property 'defaultValue' is not concurrency-safe because it is nonisolated global shared mutable state
+    static var defaultValue: CGSize = .zero
+               ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:77:16: note: convert 'defaultValue' to a 'let' constant to make 'Sendable' shared state immutable
+    static var defaultValue: CGSize = .zero
+           ~~~ ^
+           let
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:77:16: note: add '@MainActor' to make static property 'defaultValue' part of global actor 'MainActor'
+    static var defaultValue: CGSize = .zero
+               ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:77:16: note: disable concurrency-safety checks if accesses are protected by an external synchronization mechanism
+    static var defaultValue: CGSize = .zero
+               ^
+    nonisolated(unsafe) 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:62:44: warning: call to main actor-isolated instance method 'selectionChanged()' in a synchronous nonisolated context
+            UISelectionFeedbackGenerator().selectionChanged()
+                                           ^
+UIKit.UISelectionFeedbackGenerator.selectionChanged:2:22: note: calls to instance method 'selectionChanged()' from outside of its actor context are implicitly asynchronous
+@MainActor open func selectionChanged()}
+                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:62:13: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+            UISelectionFeedbackGenerator().selectionChanged()
+            ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIFeedbackGenerator.h:21:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+- (instancetype)init API_DEPRECATED_WITH_REPLACEMENT("+feedbackGeneratorForView:", ios(10.0, API_TO_BE_DEPRECATED));
+^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:64:54: warning: call to main actor-isolated instance method 'impactOccurred()' in a synchronous nonisolated context
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                                     ^
+UIKit.UIImpactFeedbackGenerator.impactOccurred:2:22: note: calls to instance method 'impactOccurred()' from outside of its actor context are implicitly asynchronous
+@MainActor open func impactOccurred()}
+                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:64:13: warning: call to main actor-isolated initializer 'init(style:)' in a synchronous nonisolated context
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIImpactFeedbackGenerator.h:38:1: note: calls to initializer 'init(style:)' from outside of its actor context are implicitly asynchronous
+- (instancetype)initWithStyle:(UIImpactFeedbackStyle)style API_DEPRECATED_WITH_REPLACEMENT("+feedbackGeneratorWithStyle:forView:", ios(10.0, API_TO_BE_DEPRECATED));
+^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:66:55: warning: call to main actor-isolated instance method 'impactOccurred()' in a synchronous nonisolated context
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                                      ^
+UIKit.UIImpactFeedbackGenerator.impactOccurred:2:22: note: calls to instance method 'impactOccurred()' from outside of its actor context are implicitly asynchronous
+@MainActor open func impactOccurred()}
+                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:66:13: warning: call to main actor-isolated initializer 'init(style:)' in a synchronous nonisolated context
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIImpactFeedbackGenerator.h:38:1: note: calls to initializer 'init(style:)' from outside of its actor context are implicitly asynchronous
+- (instancetype)initWithStyle:(UIImpactFeedbackStyle)style API_DEPRECATED_WITH_REPLACEMENT("+feedbackGeneratorWithStyle:forView:", ios(10.0, API_TO_BE_DEPRECATED));
+^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:68:47: warning: call to main actor-isolated instance method 'notificationOccurred' in a synchronous nonisolated context
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+                                              ^
+UIKit.UINotificationFeedbackGenerator.notificationOccurred:2:22: note: calls to instance method 'notificationOccurred' from outside of its actor context are implicitly asynchronous
+@MainActor open func notificationOccurred(_ notificationType: UINotificationFeedbackGenerator.FeedbackType)}
+                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:68:13: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            ^
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIFeedbackGenerator.h:21:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+- (instancetype)init API_DEPRECATED_WITH_REPLACEMENT("+feedbackGeneratorForView:", ios(10.0, API_TO_BE_DEPRECATED));
+^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift:58:17: note: add '@MainActor' to make static method 'play' part of global actor 'MainActor'
+    static func play(_ kind: Kind) {
+                ^
+    @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/Grid.swift:128:20: error: static property 'defaultValue' is not concurrency-safe because non-'Sendable' type 'PlayCard?' may have shared mutable state
+        static let defaultValue: PlayCard? = nil
+                   ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/Grid.swift:122:8: note: consider making struct 'PlayCard' conform to the 'Sendable' protocol
+struct PlayCard {
+       ^
+                : Sendable
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/Grid.swift:128:20: note: add '@MainActor' to make static property 'defaultValue' part of global actor 'MainActor'
+        static let defaultValue: PlayCard? = nil
+                   ^
+        @MainActor 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/Grid.swift:128:20: note: disable concurrency-safety checks if accesses are protected by an external synchronization mechanism
+        static let defaultValue: PlayCard? = nil
+                   ^
+        nonisolated(unsafe) 
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:81:18: error: 'presentationBackground' is only available in iOS 16.4 or newer
+                .presentationBackground(Color(white: 0.09))
+                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:81:18: note: add 'if #available' version check
+                .presentationBackground(Color(white: 0.09))
+                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:23:9: note: add '@available' attribute to enclosing property
+    var body: some View {
+        ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:12:8: note: add '@available' attribute to enclosing struct
+struct PlayerScreen: View {
+       ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:1258:13: error: 'withAnimation(_:completionCriteria:_:completion:)' is only available in iOS 17.0 or newer
+            withAnimation(.easeIn(duration: 0.2)) {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:1258:13: note: add 'if #available' version check
+            withAnimation(.easeIn(duration: 0.2)) {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:1241:18: note: add '@available' attribute to enclosing instance method
+    private func moveEpisodes(_ g: UIPanGestureRecognizer, _ view: UIView, _ player: Player) {
+                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift:1119:13: note: add '@available' attribute to enclosing class
+final class PlayerHost: NSObject, @MainActor AVPlayerViewControllerDelegate, UIGestureRecognizerDelegate {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/SeriesView.swift:60:10: error: 'onScrollGeometryChange(for:of:action:)' is only available in iOS 18.0 or newer
+        .onScrollGeometryChange(for: Bool.self) { g in
+         ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/SeriesView.swift:60:10: note: add 'if #available' version check
+        .onScrollGeometryChange(for: Bool.self) { g in
+         ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/SeriesView.swift:42:9: note: add '@available' attribute to enclosing property
+    var body: some View {
+        ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/SeriesView.swift:33:16: note: add '@available' attribute to enclosing struct
+private struct SeriesBody: View {
+               ^
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/CatalogViews.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Compat.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/Grid.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/KaixinguoApp.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/PlayerScreen.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/RootView.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/Router.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo/Views/SeriesView.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/SharedViews.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Shared/SignerSettingsView.swift /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/DerivedSources/GeneratedAssetSymbols.swift -supplementary-output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/supplementaryOutputs-2 -target arm64-apple-ios16.0 -module-can-import-version DeveloperToolsSupport 23.40.26 23.40.26 -module-can-import-version SwiftUI 7.5.3 7.5.3 -module-can-import-version UIKit 9126.5.5.2 9126.5.5 -disable-cross-import-overlay-search -swift-module-cross-import AVKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/AVKit.framework/Modules/AVKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import AVKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/AVKit.framework/Modules/AVKit.swiftcrossimport/SwiftUI.swiftoverlay -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libTipKitMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#TipKitMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Kaixinguo-dependencies-1.json -debug-module-path /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Kaixinguo.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -I /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos -F /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -swift-version 6 -O -serialize-debugging-options -const-gather-protocols-file /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Kaixinguo_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16 -file-compilation-dir /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16 -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Kaixinguo-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Kaixinguo-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Kaixinguo-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo-8f8549013029830e46c80308d592432e-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Kaixinguo-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/DerivedSources -no-auto-bridging-header-chaining -module-name Kaixinguo -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-ios26.5 -target-sdk-version 26.5 -target-sdk-name iphoneos26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/CatalogViews.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Compat.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Grid.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/KaixinguoApp.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/PlayerScreen.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/RootView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Router.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/SeriesView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/SharedViews.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/SignerSettingsView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/GeneratedAssetSymbols.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/CatalogViews.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Compat.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Grid.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/KaixinguoApp.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/PlayerScreen.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/RootView.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/Router.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/SeriesView.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/SharedViews.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/SignerSettingsView.o -index-unit-output-path /Kaixinguo.build/Release-iphoneos/Kaixinguo.build/Objects-normal/arm64/GeneratedAssetSymbols.o
+note: Using codesigning identity override: 
+** ARCHIVE FAILED **
+
