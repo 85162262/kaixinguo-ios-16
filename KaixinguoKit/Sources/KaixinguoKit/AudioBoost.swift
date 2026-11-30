@@ -1,6 +1,5 @@
 import AVFoundation
 import MediaToolbox
-import Synchronization
 
 /// AudioBoost turns the sound of the episode up past what the system's
 /// volume does at its loudest, up to `AudioBoost.most`: a gain on its
@@ -11,12 +10,12 @@ final class AudioBoost: Sendable {
     /// The most it turns the sound up by.
     static let most: Float = 1.5
 
-    private let gain = Atomic<UInt32>(Float(1).bitPattern)
-    fileprivate let float = Atomic<Bool>(false) // whether the tap's samples are 32-bit floats
+    private let gain = Locked<UInt32>(Float(1).bitPattern)
+    fileprivate let float = Locked<Bool>(false) // whether the tap's samples are 32-bit floats
 
     var value: Float {
-        get { Float(bitPattern: gain.load(ordering: .relaxed)) }
-        set { gain.store(min(max(newValue, 1), Self.most).bitPattern, ordering: .relaxed) }
+        get { Float(bitPattern: gain.withLock { $0 }) }
+        set { gain.withLock { $0 = min(max(newValue, 1), Self.most).bitPattern } }
     }
 
     /// Puts the tap on the item's sound, once its tracks are known.
@@ -61,15 +60,17 @@ private let tapFinalize: MTAudioProcessingTapFinalizeCallback = { tap in
 
 private let tapPrepare: MTAudioProcessingTapPrepareCallback = { tap, _, format in
     let f = format.pointee
-    AudioBoost.from(tap).float.store(f.mFormatID == kAudioFormatLinearPCM && f.mFormatFlags & kAudioFormatFlagIsFloat != 0
-        && f.mBitsPerChannel == 32, ordering: .relaxed)
+    AudioBoost.from(tap).float.withLock {
+        $0 = f.mFormatID == kAudioFormatLinearPCM && f.mFormatFlags & kAudioFormatFlagIsFloat != 0
+            && f.mBitsPerChannel == 32
+    }
 }
 
 private let tapProcess: MTAudioProcessingTapProcessCallback = { tap, frames, _, buffers, framesOut, flagsOut in
     guard MTAudioProcessingTapGetSourceAudio(tap, frames, buffers, flagsOut, nil, framesOut) == noErr else { return }
     let boost = AudioBoost.from(tap)
     let g = boost.value
-    guard g > 1.001, boost.float.load(ordering: .relaxed) else { return }
+    guard g > 1.001, boost.float.withLock({ $0 }) else { return }
     for buffer in UnsafeMutableAudioBufferListPointer(buffers) {
         guard let p = buffer.mData?.assumingMemoryBound(to: Float.self) else { continue }
         let n = Int(buffer.mDataByteSize) / MemoryLayout<Float>.size

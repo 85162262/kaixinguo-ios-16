@@ -42,7 +42,7 @@ public final class AppModel: ObservableObject {
     /// 这样只订阅 AppModel 的视图也能跟着刷新。
     private var childCancels = Set<AnyCancellable>()
 
-    func forward(_ child: ObservableObject) {
+    func forward<M: ObservableObject>(_ child: M) {
         child.objectWillChange
             .sink { [weak self] _ in self?.objectWillChange.send() }
             .store(in: &childCancels)

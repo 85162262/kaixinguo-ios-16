@@ -1,0 +1,134 @@
+[1/3] 生成工程
+[2/3] 归档 0.10.1 (18)
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AppModel.swift:45:27: warning: use of protocol 'ObservableObject' as a type must be written 'any ObservableObject'; this will be an error in a future Swift language mode
+    func forward(_ child: ObservableObject) {
+                          ^~~~~~~~~~~~~~~~
+                          any ObservableObject
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AppModel.swift:46:15: error: property 'objectWillChange' requires the types 'Self.ObjectWillChangePublisher' and 'ObservableObjectPublisher' be equivalent
+        child.objectWillChange
+              ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:14:24: error: 'Atomic' is only available in iOS 18.0 or newer
+    private let gain = Atomic<UInt32>(Float(1).bitPattern)
+                       ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:14:37: error: 'init(_:)' is only available in iOS 18.0 or newer
+    private let gain = Atomic<UInt32>(Float(1).bitPattern)
+                                    ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:15:29: error: 'Atomic' is only available in iOS 18.0 or newer
+    fileprivate let float = Atomic<Bool>(false) // whether the tap's samples are 32-bit floats
+                            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:15:40: error: 'init(_:)' is only available in iOS 18.0 or newer
+    fileprivate let float = Atomic<Bool>(false) // whether the tap's samples are 32-bit floats
+                                       ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:14:17: error: conformance of 'UInt32' to 'AtomicRepresentable' is only available in iOS 18.0 or newer
+    private let gain = Atomic<UInt32>(Float(1).bitPattern)
+                ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:15:21: error: conformance of 'Bool' to 'AtomicRepresentable' is only available in iOS 18.0 or newer
+    fileprivate let float = Atomic<Bool>(false) // whether the tap's samples are 32-bit floats
+                    ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:64:32: error: 'store(_:ordering:)' is only available in iOS 18.0 or newer
+    AudioBoost.from(tap).float.store(f.mFormatID == kAudioFormatLinearPCM && f.mFormatFlags & kAudioFormatFlagIsFloat != 0
+                               ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:64:32: note: add 'if #available' version check
+    AudioBoost.from(tap).float.store(f.mFormatID == kAudioFormatLinearPCM && f.mFormatFlags & kAudioFormatFlagIsFloat != 0
+                               ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:62:13: note: add '@available' attribute to enclosing let
+private let tapPrepare: MTAudioProcessingTapPrepareCallback = { tap, _, format in
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:65:48: error: 'relaxed' is only available in iOS 18.0 or newer
+        && f.mBitsPerChannel == 32, ordering: .relaxed)
+                                               ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:65:48: note: add 'if #available' version check
+        && f.mBitsPerChannel == 32, ordering: .relaxed)
+                                               ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:62:13: note: add '@available' attribute to enclosing let
+private let tapPrepare: MTAudioProcessingTapPrepareCallback = { tap, _, format in
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:72:34: error: 'load(ordering:)' is only available in iOS 18.0 or newer
+    guard g > 1.001, boost.float.load(ordering: .relaxed) else { return }
+                                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:72:34: note: add 'if #available' version check
+    guard g > 1.001, boost.float.load(ordering: .relaxed) else { return }
+                                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:68:13: note: add '@available' attribute to enclosing let
+private let tapProcess: MTAudioProcessingTapProcessCallback = { tap, frames, _, buffers, framesOut, flagsOut in
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:72:50: error: 'relaxed' is only available in iOS 18.0 or newer
+    guard g > 1.001, boost.float.load(ordering: .relaxed) else { return }
+                                                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:72:50: note: add 'if #available' version check
+    guard g > 1.001, boost.float.load(ordering: .relaxed) else { return }
+                                                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:68:13: note: add '@available' attribute to enclosing let
+private let tapProcess: MTAudioProcessingTapProcessCallback = { tap, frames, _, buffers, framesOut, flagsOut in
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:18:38: error: 'load(ordering:)' is only available in iOS 18.0 or newer
+        get { Float(bitPattern: gain.load(ordering: .relaxed)) }
+                                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:18:38: note: add 'if #available' version check
+        get { Float(bitPattern: gain.load(ordering: .relaxed)) }
+                                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:17:9: note: add '@available' attribute to enclosing property
+    var value: Float {
+        ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:18:54: error: 'relaxed' is only available in iOS 18.0 or newer
+        get { Float(bitPattern: gain.load(ordering: .relaxed)) }
+                                                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:18:54: note: add 'if #available' version check
+        get { Float(bitPattern: gain.load(ordering: .relaxed)) }
+                                                     ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:17:9: note: add '@available' attribute to enclosing property
+    var value: Float {
+        ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:19:20: error: 'store(_:ordering:)' is only available in iOS 18.0 or newer
+        set { gain.store(min(max(newValue, 1), Self.most).bitPattern, ordering: .relaxed) }
+                   ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:19:20: note: add 'if #available' version check
+        set { gain.store(min(max(newValue, 1), Self.most).bitPattern, ordering: .relaxed) }
+                   ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:17:9: note: add '@available' attribute to enclosing property
+    var value: Float {
+        ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:19:82: error: 'relaxed' is only available in iOS 18.0 or newer
+        set { gain.store(min(max(newValue, 1), Self.most).bitPattern, ordering: .relaxed) }
+                                                                                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:19:82: note: add 'if #available' version check
+        set { gain.store(min(max(newValue, 1), Self.most).bitPattern, ordering: .relaxed) }
+                                                                                 ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:17:9: note: add '@available' attribute to enclosing property
+    var value: Float {
+        ^
+/Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift:10:13: note: add '@available' attribute to enclosing class
+final class AudioBoost: Sendable {
+            ^
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AppModel.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/AudioBoost.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Card.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Catalog.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/CoverStore.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Danmaku.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Feed.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Player.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Seasons.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/SeriesPage.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Session.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Signer.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/Store.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/StreamLoader.swift /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/KaixinguoKit/Sources/KaixinguoKit/StreamServer.swift -supplementary-output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/supplementaryOutputs-1 -target arm64-apple-ios16.0 -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libTipKitMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#TipKitMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/KaixinguoKit-dependencies-1.json -debug-module-path /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/KaixinguoKit.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -I /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos/PackageFrameworks -F /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/SwiftExplicitPrecompiledModules -swift-version 6 -O -D SWIFT_PACKAGE -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -const-gather-protocols-file /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/KaixinguoKit_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo.xcodeproj -file-compilation-dir /Users/runner/work/kaixinguo-ios-16/kaixinguo-ios-16/Kaixinguo.xcodeproj -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/swift-overrides.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/BuildProductsPath/Release-iphoneos/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name KaixinguoKit -package-name kaixinguokit -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-ios26.5 -target-sdk-version 26.5 -target-sdk-name iphoneos26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/AppModel.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/AudioBoost.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Card.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Catalog.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/CoverStore.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Danmaku.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Feed.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Player.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Seasons.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/SeriesPage.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Session.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Signer.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Store.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/StreamLoader.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Kaixinguo-aymbtotchtcxwqdmzrbwxwyczkqk/Build/Intermediates.noindex/ArchiveIntermediates/Kaixinguo/IntermediateBuildFilesPath/KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/StreamServer.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/AppModel.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/AudioBoost.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Card.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Catalog.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/CoverStore.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Danmaku.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Feed.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Player.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Seasons.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/SeriesPage.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Session.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Signer.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/Store.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/StreamLoader.o -index-unit-output-path /KaixinguoKit.build/Release-iphoneos/KaixinguoKit.build/Objects-normal/arm64/StreamServer.o
+note: Using codesigning identity override: 
+** ARCHIVE FAILED **
+
